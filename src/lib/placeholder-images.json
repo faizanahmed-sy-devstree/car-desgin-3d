@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "car-hero",
+      "description": "Sleek sports car used as the main visual focus",
+      "imageUrl": "https://images.unsplash.com/photo-1516298252535-cf2ac5147f9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcG9ydHMlMjBjYXJ8ZW58MHx8fHwxNzYyOTEyNzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports car"
+    },
+    {
+      "id": "wheel-1",
+      "description": "A stylish 5-spoke alloy wheel",
+      "imageUrl": "https://images.unsplash.com/photo-1606664914460-b667528c1acc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjB3aGVlbHxlbnwwfHx8fDE3NjI5MDYyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car wheel"
+    },
+    {
+      "id": "wheel-2",
+      "description": "A modern multi-spoke wheel in black",
+      "imageUrl": "https://images.unsplash.com/photo-1621712151262-60bd142ba19f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXIlMjB3aGVlbHxlbnwwfHx8fDE3NjI5MDYyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car wheel"
+    },
+    {
+      "id": "wheel-3",
+      "description": "A classic deep-dish chrome wheel",
+      "imageUrl": "https://images.unsplash.com/photo-1577520535358-36fca4076e9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYXIlMjB3aGVlbHxlbnwwfHx8fDE3NjI5MDYyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car wheel"
+    },
+    {
+      "id": "spoiler-1",
+      "description": "A performance-oriented carbon fiber wing spoiler",
+      "imageUrl": "https://images.unsplash.com/photo-1679776698309-31826f890bf9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjBzcG9pbGVyfGVufDB8fHx8MTc2MjkzMDM5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car spoiler"
+    },
+    {
+      "id": "spoiler-2",
+      "description": "A subtle and stylish ducktail spoiler",
+      "imageUrl": "https://images.unsplash.com/photo-1581856509616-e702df4d9862?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYXIlMjBzcG9pbGVyfGVufDB8fHx8MTc2MjkzMDM5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car spoiler"
+    }
+  ]
 }
