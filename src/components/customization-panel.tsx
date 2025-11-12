@@ -4,15 +4,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { spoilers, wheels } from "@/lib/data";
-import type { CarConfiguration, CarPart } from "@/lib/types";
+import { spoilers, wheels, doors, bonnets, graphics } from "@/lib/data";
+import type { CarConfiguration, CarPart, PartType } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { Palette, Car, CircleDot } from "lucide-react";
+import { Palette, Car, CircleDot, DoorOpen, Square, ToyBrick } from "lucide-react";
 import Image from "next/image";
 
 interface CustomizationPanelProps {
   configuration: CarConfiguration;
-  onPartChange: (partId: string, type: "wheel" | "spoiler") => void;
+  onPartChange: (partId: string, type: PartType) => void;
   onPaintChange: (color: string) => void;
 }
 
@@ -46,6 +46,17 @@ export default function CustomizationPanel({
             </TabsTrigger>
             <TabsTrigger value="spoilers">
               <Car className="w-4 h-4 mr-2" /> Spoilers
+            </TabsTrigger>
+          </TabsList>
+          <TabsList className="grid w-full grid-cols-3 mt-2">
+             <TabsTrigger value="doors">
+              <DoorOpen className="w-4 h-4 mr-2" /> Doors
+            </TabsTrigger>
+            <TabsTrigger value="bonnet">
+              <Square className="w-4 h-4 mr-2" /> Bonnet
+            </TabsTrigger>
+            <TabsTrigger value="graphics">
+              <ToyBrick className="w-4 h-4 mr-2" /> Graphics
             </TabsTrigger>
           </TabsList>
 
@@ -94,13 +105,53 @@ export default function CustomizationPanel({
               ))}
             </RadioGroup>
           </TabsContent>
+
+          <TabsContent value="doors" className="mt-4">
+            <RadioGroup
+              value={configuration.parts.door?.id}
+              onValueChange={(id) => onPartChange(id, "door")}
+              className="space-y-3"
+            >
+              {doors.map((part) => (
+                <PartOption key={part.id} part={part} />
+              ))}
+            </RadioGroup>
+          </TabsContent>
+
+          <TabsContent value="bonnet" className="mt-4">
+            <RadioGroup
+              value={configuration.parts.bonnet?.id}
+              onValueChange={(id) => onPartChange(id, "bonnet")}
+              className="space-y-3"
+            >
+              {bonnets.map((part) => (
+                <PartOption key={part.id} part={part} />
+              ))}
+            </RadioGroup>
+          </TabsContent>
+
+          <TabsContent value="graphics" className="mt-4">
+             <RadioGroup
+              value={configuration.parts.graphics?.id}
+              onValueChange={(id) => onPartChange(id, "graphics")}
+              className="space-y-3"
+            >
+              <PartOption
+                part={{ id: "none", name: "None", type: "graphics", price: 0, imageUrl: "https://picsum.photos/seed/none/200/200" }}
+              />
+              {graphics.map((part) => (
+                <PartOption key={part.id} part={part} />
+              ))}
+            </RadioGroup>
+          </TabsContent>
+
         </Tabs>
       </CardContent>
     </Card>
   );
 }
 
-const PartOption = ({ part }: { part: CarPart | { id: string, name: string, price: number, type: 'spoiler', imageUrl: string } }) => {
+const PartOption = ({ part }: { part: CarPart | { id: string, name: string, price: number, type: PartType, imageUrl: string } }) => {
   return (
     <div>
       <RadioGroupItem value={part.id} id={part.id} className="peer sr-only" />

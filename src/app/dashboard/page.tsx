@@ -17,9 +17,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { wheels, spoilers } from "@/lib/data";
+import { wheels, spoilers, doors, bonnets, graphics } from "@/lib/data";
 
-const products = [...wheels, ...spoilers].sort((a, b) => a.name.localeCompare(b.name));
+const products = [...wheels, ...spoilers, ...doors, ...bonnets, ...graphics].sort((a, b) => a.name.localeCompare(b.name));
 
 export default function DashboardPage() {
   return (

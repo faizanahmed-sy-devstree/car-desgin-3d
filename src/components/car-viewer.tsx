@@ -1,6 +1,6 @@
 "use client";
 
-import type { CarConfiguration, CarPart } from "@/lib/types";
+import type { CarConfiguration } from "@/lib/types";
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -19,6 +19,10 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
   const carBodyRef = useRef<THREE.Mesh>();
   const spoilerRef = useRef<THREE.Mesh>();
   const wheelsRef = useRef<THREE.Group[]>([]);
+  const doorsRef = useRef<THREE.Group[]>([]);
+  const bonnetRef = useRef<THREE.Mesh>();
+  const graphicsRef = useRef<THREE.Group>();
+  const carGroupRef = useRef<THREE.Group>();
 
   useEffect(() => {
     if (!mountRef.current || rendererRef.current) return;
@@ -73,6 +77,7 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
     controlsRef.current = controls;
 
     const carGroup = new THREE.Group();
+    carGroupRef.current = carGroup;
     scene.add(carGroup);
 
     // Car Body
@@ -221,6 +226,30 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
 
     return wheelGroup;
   }
+  
+  // Doors, Bonnet, Graphics need to be initialized in the main useEffect
+  useEffect(() => {
+    if (!carGroupRef.current) return;
+    const carGroup = carGroupRef.current;
+  
+    // Initialize Doors
+    const doorPositions = [
+      new THREE.Vector3(0.3, 0.7, 0.9), // Left door
+      new THREE.Vector3(0.3, 0.7, -0.9), // Right door
+    ];
+    doorsRef.current = doorPositions.map(pos => {
+      const doorGroup = new THREE.Group();
+      doorGroup.position.copy(pos);
+      carGroup.add(doorGroup);
+      return doorGroup;
+    });
+  
+    // Initialize Graphics Group
+    const newGraphicsGroup = new THREE.Group();
+    graphicsRef.current = newGraphicsGroup;
+    carGroup.add(newGraphicsGroup);
+
+  }, [carGroupRef]);
 
   useEffect(() => {
     if (carBodyRef.current) {
@@ -278,6 +307,99 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
     spoilerRef.current = newSpoiler;
 
   }, [configuration.parts.spoiler]);
+
+  useEffect(() => {
+    const doorData = configuration.parts.door;
+    if (!doorData || doorsRef.current.length === 0) return;
+
+    const doorMaterial = new THREE.MeshStandardMaterial().copy(carBodyRef.current!.material as THREE.MeshStandardMaterial);
+    const doorGeometry = new THREE.BoxGeometry(1.2, 0.8, 0.1);
+
+    doorsRef.current.forEach((doorGroup, index) => {
+        while (doorGroup.children.length > 0) {
+            doorGroup.remove(doorGroup.children[0]);
+        }
+
+        const door = new THREE.Mesh(doorGeometry, doorMaterial);
+        doorGroup.add(door);
+
+        // Scissor doors open upwards
+        if (doorData.id === 'door-2') {
+            const pivot = new THREE.Group();
+            pivot.position.set(0.6, 0.4, 0); // Pivot at the front top edge
+            door.position.set(-0.6, -0.4, 0);
+            pivot.add(door);
+            doorGroup.add(pivot);
+            pivot.rotation.z = index === 0 ? -Math.PI / 4 : Math.PI / 4;
+        }
+    });
+
+  }, [configuration.parts.door, configuration.parts.paint]);
+
+  useEffect(() => {
+    if (!carGroupRef.current) return;
+    const carGroup = carGroupRef.current;
+    
+    if (bonnetRef.current) {
+        carGroup.remove(bonnetRef.current);
+        bonnetRef.current = undefined;
+    }
+    
+    const bonnetData = configuration.parts.bonnet;
+    if (!bonnetData) return;
+
+    let bonnetMaterial;
+    let bonnetGeometry = new THREE.BoxGeometry(1.4, 0.15, 1.5);
+    
+    if (bonnetData.id === "bonnet-2") { // Vented Carbon
+      bonnetMaterial = new THREE.MeshStandardMaterial({ color: 0x444444, metalness: 0.7, roughness: 0.6 });
+      // Could add vent details to geometry here
+    } else { // Stock
+      bonnetMaterial = new THREE.MeshStandardMaterial().copy(carBodyRef.current!.material as THREE.MeshStandardMaterial);
+    }
+    
+    const newBonnet = new THREE.Mesh(bonnetGeometry, bonnetMaterial);
+    newBonnet.position.set(1.1, 1.2, 0);
+    newBonnet.castShadow = true;
+    bonnetRef.current = newBonnet;
+    carGroup.add(newBonnet);
+  }, [configuration.parts.bonnet, configuration.parts.paint]);
+
+  useEffect(() => {
+    if (!graphicsRef.current) return;
+    const group = graphicsRef.current;
+    
+    while(group.children.length > 0) {
+        group.remove(group.children[0]);
+    }
+
+    const graphicsData = configuration.parts.graphics;
+    if (!graphicsData) return;
+    
+    const decalMaterial = new THREE.MeshStandardMaterial({
+        color: 0x1a1a1a,
+        transparent: true,
+        polygonOffset: true,
+        polygonOffsetFactor: -4, // Z-fighting prevention
+    });
+
+    if (graphicsData.id === 'graphics-1') { // Racing stripes
+      const stripeGeo = new THREE.BoxGeometry(3.6, 0.01, 0.4);
+      const stripe1 = new THREE.Mesh(stripeGeo, decalMaterial);
+      stripe1.position.set(0, 1.25, 0.3);
+      const stripe2 = stripe1.clone();
+      stripe2.position.set(0, 1.25, -0.3);
+      group.add(stripe1, stripe2);
+    } else if (graphicsData.id === 'graphics-2') { // Side decal
+      const sideGeo = new THREE.BoxGeometry(2.0, 0.2, 0.01);
+      const decal1 = new THREE.Mesh(sideGeo, decalMaterial);
+      decal1.position.set(0, 0.7, 0.905);
+      const decal2 = decal1.clone();
+      decal2.position.z = -0.905;
+      group.add(decal1, decal2);
+    }
+
+  }, [configuration.parts.graphics]);
 
   return <div ref={mountRef} className="w-full h-full bg-gray-200 dark:bg-gray-800" />;
 };

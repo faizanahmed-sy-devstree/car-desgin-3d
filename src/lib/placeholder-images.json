@@ -35,6 +35,42 @@
       "description": "A subtle and stylish ducktail spoiler",
       "imageUrl": "https://images.unsplash.com/photo-1581856509616-e702df4d9862?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYXIlMjBzcG9pbGVyfGVufDB8fHx8MTc2MjkzMDM5OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "car spoiler"
+    },
+    {
+      "id": "door-1",
+      "description": "Standard car door",
+      "imageUrl": "https://images.unsplash.com/photo-1653334135193-6041fdaaebb2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FyJTIwZG9vcnxlbnwwfHx8fDE3NjI5MTA4NDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car door"
+    },
+    {
+      "id": "door-2",
+      "description": "Upward-opening scissor door",
+      "imageUrl": "https://images.unsplash.com/photo-1527937444527-466f6fd54936?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXIlMjBkb29yfGVufDB8fHx8MTc2MjkxMDg0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car door"
+    },
+    {
+      "id": "bonnet-1",
+      "description": "Standard car bonnet/hood",
+      "imageUrl": "https://images.unsplash.com/photo-1560024253-570f054dea63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXIlMjBob29kfGVufDB8fHx8MTc2MjkzMDkwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car hood"
+    },
+    {
+      "id": "bonnet-2",
+      "description": "Carbon fiber bonnet with vents",
+      "imageUrl": "https://images.unsplash.com/photo-1602248145578-9e5bc50c77b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXJib24lMjBmaWJlcnxlbnwwfHx8fDE3NjI4Mjc5NDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "carbon fiber"
+    },
+    {
+      "id": "graphics-1",
+      "description": "Racing stripes decal",
+      "imageUrl": "https://images.unsplash.com/photo-1754512223500-293e72e42dd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyYWNpbmclMjBzdHJpcGVzfGVufDB8fHx8MTc2MjkzMDkwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "racing stripes"
+    },
+    {
+      "id": "graphics-2",
+      "description": "Side body graphic decal",
+      "imageUrl": "https://images.unsplash.com/photo-1732690106662-56dc28a9af58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXIlMjBkZWNhbHxlbnwwfHx8fDE3NjI5MzA5MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car decal"
     }
   ]
 }

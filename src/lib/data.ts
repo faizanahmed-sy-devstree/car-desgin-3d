@@ -44,3 +44,55 @@ export const spoilers: CarPart[] = [
     price: 650,
   },
 ];
+
+export const doors: CarPart[] = [
+    {
+      id: "door-1",
+      name: "Standard Doors",
+      type: "door",
+      imageUrl: findImage("door-1"),
+      price: 0,
+    },
+    {
+      id: "door-2",
+      name: "Scissor Doors",
+      type: "door",
+      imageUrl: findImage("door-2"),
+      price: 4500,
+    },
+  ];
+  
+  export const bonnets: CarPart[] = [
+    {
+      id: "bonnet-1",
+      name: "Stock Bonnet",
+      type: "bonnet",
+      imageUrl: findImage("bonnet-1"),
+      price: 0,
+    },
+    {
+      id: "bonnet-2",
+      name: "Vented Carbon Bonnet",
+      type: "bonnet",
+      imageUrl: findImage("bonnet-2"),
+      price: 2200,
+    },
+  ];
+  
+  export const graphics: CarPart[] = [
+    {
+      id: "graphics-1",
+      name: "Racing Stripes",
+      type: "graphics",
+      imageUrl: findImage("graphics-1"),
+      price: 450,
+    },
+    {
+      id: "graphics-2",
+      name: "Side Decal",
+      type: "graphics",
+      imageUrl: findImage("graphics-2"),
+      price: 300,
+    },
+  ];
+  
