@@ -121,12 +121,6 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
     frontWindow.rotation.y = Math.PI / 2;
     frontWindow.rotation.x = 0.3;
     cabin.add(frontWindow)
-    
-    const rearWindow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.6), windowMaterial);
-    rearWindow.position.set(-1.0, 1.35, 0);
-    rearWindow.rotation.y = -Math.PI / 2;
-    rearWindow.rotation.x = -0.2;
-    carGroup.add(rearWindow);
 
     // Headlights and Taillights
     const headlightMaterial = new THREE.MeshStandardMaterial({ color: 0xffffaa, emissive: 0xffee88, emissiveIntensity: 0 });
