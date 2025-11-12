@@ -117,10 +117,10 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
       opacity: 0.8
     });
     const frontWindow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.6), windowMaterial);
-    frontWindow.position.set(0.6, 1.35, 0);
+    frontWindow.position.set(0.6, 0, 0);
     frontWindow.rotation.y = Math.PI / 2;
     frontWindow.rotation.x = 0.3;
-    cabin.add(frontWindow)
+    cabin.add(frontWindow);
 
     // Headlights and Taillights
     const headlightMaterial = new THREE.MeshStandardMaterial({ color: 0xffffaa, emissive: 0xffee88, emissiveIntensity: 0 });
@@ -269,12 +269,12 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
 
 
   useEffect(() => {
-    if (!sceneRef.current) return;
-    const scene = sceneRef.current;
+    if (!carGroupRef.current) return;
+    const carGroup = carGroupRef.current;
     
     const existingSpoiler = spoilerRef.current;
     if (existingSpoiler) {
-      scene.remove(existingSpoiler);
+      carGroup.remove(existingSpoiler);
       spoilerRef.current = undefined;
     }
     
@@ -297,7 +297,7 @@ const CarViewer: React.FC<CarViewerProps> = ({ configuration }) => {
     newSpoiler.position.set(-1.8, 1.3, 0); // Adjusted height
     newSpoiler.castShadow = true;
     newSpoiler.name = spoilerData.id;
-    scene.add(newSpoiler);
+    carGroup.add(newSpoiler);
     spoilerRef.current = newSpoiler;
 
   }, [configuration.parts.spoiler]);
