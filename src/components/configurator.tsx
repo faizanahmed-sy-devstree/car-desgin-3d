@@ -1,13 +1,10 @@
 "use client";
 
-import AiSuggestions from "@/components/ai-suggestions";
 import CarViewer from "@/components/car-viewer";
 import CustomizationPanel from "@/components/customization-panel";
-import type { CarConfiguration, CarPart } from "@/lib/types";
+import type { CarConfiguration } from "@/lib/types";
 import { useState } from "react";
 import { spoilers, wheels } from "@/lib/data";
-
-const allParts = [...wheels, ...spoilers];
 
 export default function Configurator() {
   const [configuration, setConfiguration] = useState<CarConfiguration>({
@@ -20,12 +17,12 @@ export default function Configurator() {
   });
 
   const handlePartChange = (partId: string, type: "wheel" | "spoiler") => {
-    const part = allParts.find((p) => p.id === partId);
+    const part = (type === 'wheel' ? wheels : spoilers).find((p) => p.id === partId);
     setConfiguration((prev) => ({
       ...prev,
       parts: {
         ...prev.parts,
-        [type]: part ?? null,
+        [type]: partId === 'none' ? null : (part ?? null),
       },
     }));
   };
@@ -52,7 +49,6 @@ export default function Configurator() {
             onPartChange={handlePartChange}
             onPaintChange={handlePaintChange}
           />
-          <AiSuggestions configuration={configuration} />
         </div>
       </div>
     </main>
